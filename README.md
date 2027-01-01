@@ -61,8 +61,6 @@ Run the tests with Node.js:
 node --test
 ```
 
-To sign your own build, first change the `id` in `extension/manifest.json`, then run `sign.bat` with your [Mozilla API keys](https://addons.mozilla.org/developers/addon/api/key/).
-
 ## Disclaimer
 
 Downloading videos can break YouTube's Terms of Service. Use YTTO only for content you own or have permission to save. This project is not affiliated with YouTube or Google.
