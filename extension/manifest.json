@@ -1,0 +1,18 @@
+{
+  "manifest_version": 2,
+  "name": "YTTO",
+  "description": "Save the YouTube video you are watching as MP3 or MP4.",
+  "version": "1.2.0",
+  "browser_specific_settings": { "gecko": { "id": "ytto@local", "strict_min_version": "130.0", "data_collection_permissions": { "required": ["none"] } } },
+  "permissions": ["activeTab", "downloads", "unlimitedStorage"],
+  "icons": { "48": "icon.svg" },
+  "background": {
+    "scripts": ["lib/mediabunny.min.js", "lib/mediabunny-mp3-encoder.min.js", "fmp4.js", "estimate.js", "convert.js", "background.js"]
+  },
+  "browser_action": { "default_title": "YTTO", "default_icon": "icon.svg", "default_popup": "popup.html" },
+  "web_accessible_resources": ["relay.html"],
+  "content_scripts": [
+    { "matches": ["https://www.youtube.com/watch*"], "js": ["bridge.js"], "run_at": "document_start" },
+    { "matches": ["https://www.youtube.com/watch*"], "js": ["fmp4.js", "hook.js"], "run_at": "document_start", "world": "MAIN" }
+  ]
+}
